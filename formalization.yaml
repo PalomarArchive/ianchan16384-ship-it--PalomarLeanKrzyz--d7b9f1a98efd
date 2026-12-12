@@ -5,20 +5,24 @@
 version: "v0.4"
 
 project:
-  name: "TEMPLATE: name of the formalization"
+  name: "A Proof of the Krzyz conjecture's coefficient bound"
   description: >-
-    TEMPLATE: concise public account of the mathematical content and principal
-    results of the formalization
+    A proof of the Krzyż coefficient conjecture. For every
+    nonvanishing analytic function f on the open unit disc
+    satisfying |f(z)| ≤ 1, every positive-order Taylor
+    coefficient has modulus at most 2/e. Equality is attained
+    precisely by the conjectured extremal functions up to
+    rotations.
   # Required nonempty list of name strings or mappings with a nonempty name.
   authors:
-    - "TEMPLATE: formalizer name"
+    - "Ian Chan"
   # Required root licence. Keep this in sync with the Apache-2.0 LICENSE file.
   license: "Apache-2.0"
   # Required nonempty list of name strings or mappings with a nonempty name.
   # For a thin wrapper, name people responsible for this submitted wrapper;
   # submission authorization separately covers the underlying formalization.
   responsible_maintainers:
-    - "TEMPLATE: person responsible for this formalization"
+    - "Ian Chan"
 
 # Omit repository for an ordinary project: Palomar treats this submitted
 # repository as the substantive proof development. If this repository is only
@@ -32,8 +36,11 @@ project:
 classification:
   # Use 1–2 official arXiv identifiers such as math.LO and 1–8 five-character
   # MSC 2020 identifiers such as 03B35.
-  arxiv: ["TEMPLATE: official arXiv identifier such as math.LO"]
-  msc2020: ["TEMPLATE: five-character MSC 2020 identifier such as 03B35"]
+  arxiv:
+    - math.CV
+  msc2020: 
+    - "30C50"
+    - "30H05"
 
 sources:
   # Sources must be nonempty. Every source needs a title and relationship; the
@@ -58,68 +65,195 @@ sources:
   # - title: "TEMPLATE: describe the result first presented here"
   #   type: original-proof
   #   relationship: other
-  - title: "TEMPLATE: title of the mathematical source"
+  - title: "The Krzyż conjecture revisited"
     authors:
-      - "TEMPLATE: source author"
+      - María J. Martín
+      - Eric T. Sawyer
+      - Ignacio Uriarte-Tuero
+      - Dragan Vukotić
     contributors:
-      - name: "TEMPLATE: source contributor"
-        role: "TEMPLATE: contributor role, for example editor or problem-proposer"
-    id: "TEMPLATE: stable identifier or versioned URL"
-    type: "TEMPLATE: concise source kind, for example article, book, or formalization"
-    location: "TEMPLATE: stable URL or bibliographic location, if available"
-    relationship: "TEMPLATE: formalizes, adapts, independently-proves, background, or other"
-    note: "TEMPLATE: explain relationship or author_endorsement: other; otherwise remove"
-    license: "TEMPLATE: source license or unknown"
-    author_endorsement: "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
+      - name: Jan Krzyż
+        role: "Proposed the conjecture in 1968."
+    id: "https://arxiv.org/abs/1311.7668v3"
+    type: paper
+    location: >-
+      Page 1, “Formulation of the problem”, equations (1) and (2) and the paragraph
+      immediately following (2).
+    relationship: formalizes
+    note: >-
+      Martín and coauthors state the conjecture and give an example attaining 2/e.
+      This project formalizes both and supplies the proof of the bound and equality
+      criterion for all positive orders.
+    license: "arXiv non-exclusive license to distribute"
+    author_endorsement: "n/a"
+
+  - title: >-
+      A computer-assisted proof of Krzyż's conjecture for the sixth coefficient
+    authors:
+      - Frank Wikström
+    contributors: []  # n/a
+    id: "https://arxiv.org/abs/2610.15206v2"
+    type: paper
+    location: "Corollary 1.4 and Theorem 1.5."
+    relationship: background
+    note: >-
+      Wikström treats orders six and seven. The computer-assisted approach helped
+      motivate the initial numerical strategy.
+    license: "arXiv non-exclusive license to distribute"
+    author_endorsement: "n/a"
+
+  - title: "Krzyż's conjecture for the seventh coefficient"
+    authors:
+      - Xiaohui Xie
+    contributors: []  # n/a
+    id: "https://arxiv.org/abs/2611.00397v1"
+    type: paper
+    location: "Theorem 1.1 and Corollary 3.2."
+    relationship: background
+    note: >-
+      Xie proves the seventh-order case and describes the equality family for
+      extremals with full support. This work also informed the initial numerical
+      strategy.
+    license: "arXiv non-exclusive license to distribute"
+    author_endorsement: "n/a"
+
+  - title: "The Krzyż Conjecture and an Entropy Conjecture"
+    authors:
+      - Jim Agler
+      - John E. McCarthy
+    contributors: []  # n/a
+    id: "https://arxiv.org/abs/1803.09718v1"
+    type: paper
+    location: "Theorem 1.8."
+    relationship: background
+    note: >-
+      Agler and McCarthy connect the coefficient problem to an entropy inequality
+      under an additional condition on the extremal function.
+    license: "arXiv non-exclusive license to distribute"
+    author_endorsement: "n/a"
+
+  - title: "Proof of the Agler–McCarthy entropy conjecture"
+    authors:
+      - Jialin Lei
+      - Teng Zhang
+    contributors: []  # n/a
+    id: "https://arxiv.org/abs/2605.03949v2"
+    type: paper
+    location: "Theorem 1.3."
+    relationship: background
+    note: >-
+      Lei and Zhang prove the polynomial entropy inequality in the Agler–McCarthy
+      approach. Their work helped motivate this project.
+    license: "arXiv non-exclusive license to distribute"
+    author_endorsement: "n/a"
+
+  - title: "The Krzyż Conjecture"
+    authors:
+      - mysatellite
+    contributors: []  # n/a
+    id: "https://mathoverflow.net/questions/297054/the-krzy%C5%BC-conjecture"
+    type: web discussion
+    location: "MathOverflow question 297054, posted 5 April 2018."
+    relationship: background
+    note: >-
+      The example in this question corresponds to η = 1 and ξ = −1 in the Lean
+      equality theorem.
+    license: "CC BY-SA 3.0"
+    author_endorsement: "n/a"
 
 related_formalizations:
-  # Remove this field or use [] when none are known.
-  - id: "TEMPLATE: stable URL or identifier for earlier formalization"
-    relationship: "TEMPLATE: builds-on, adapts, independent, supersedes, or other"
-    note: "TEMPLATE: explain the relationship"
+  - id: "https://doi.org/10.5281/zenodo.24894183"
+    relationship: other
+    note: >-
+      Ian Chan, Supplemental Materials for a Proof of the Krzyz Conjecture, v1 (6
+      December 2026). The public Zenodo description records an earlier Lean proof
+      conditional on two inequalities checked in Python. The files are restricted.
+      This project proves the required estimates in Lean. Formalises a private written argument
 
 status:
   scope: >-
-    TEMPLATE: state exactly what is and is not formalized, including any weaker
-    theorem, changed hypotheses, or omitted material.
+    All degrees n are proved through proving the other half of the AglerMcCarthy Reduction;
+    by showing N < n is impossible through a proof by contradiction. This proves the Krzyz conjecture
+    statement exactly.
   # Count the proof development, excluding Challenge.lean's deliberate sorry.
   # Replace each count with an unquoted nonnegative integer, for example 0.
-  sorry_count: "TEMPLATE: unquoted nonnegative integer"
-  sorry_in_definitions: "TEMPLATE: unquoted nonnegative integer"
-  axioms: ["TEMPLATE: declaration names, or replace this list with []"]
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
   # status.main_results is optional. Add it only when a short curated
   # project-level list is useful; it need not mirror Comparator declarations.
 
 automation:
   methods:
-    - method: "TEMPLATE: manual, copilot, agent, autonomous, or other"
-      models: ["TEMPLATE: model names, or replace this list with []"]
-      framework: "TEMPLATE: framework name, or n/a"
-      tool_setup: "TEMPLATE: exact detail, such as AI-assisted, editors, tactics, agents, or other tools used"
+    - method: copilot
+      models: 
+        - GPT-6
+      framework: "OpenAI ChatGPT"
+      tool_setup: "Human-developed proof developed by the author with assistance & auditing from AI"
       cost:
-        wall_time: "TEMPLATE: approximate elapsed effort"
-        spend_usd: "TEMPLATE: amount, subscription-based, or not tracked"
-        hardware: "TEMPLATE: local machine, API-only, or other"
-      prompting_notes: "TEMPLATE: representative prompting notes, or n/a"
-  spend_usd: "TEMPLATE: total amount, subscription-based, or not tracked"
-  notes: "TEMPLATE: describe the overall human and automation workflow"
+        wall_time: "~7 months"
+        spend_usd: "ChatGPT Plus ($20/month) for 1 month"
+        hardware: "n/a"
+      prompting_notes: "n/a"
+      notes: "started thinking about the problem in May 2026, AI began getting involved in November. Helped to explore the 6th & 7th coefficient cases and audit earlier proofs."
+    - method: agent
+      models:
+        - GPT-6
+      framework: OpenAI ChatGPT
+      tool_setup: "AI coded the original computer assisted computations under the guidance of the author"
+      cost:
+        wall_time: "~1 month"
+        spend_usd: "ChatGPT Plus ($20/month)"
+        hardware: "n/a"
+      prompting_notes: "defined and described the computation mechanism, ChatGPT turned it into python code"
+      notes: "computer assisted computations not represented here; ChatGPT needed to reduce it down in order to formalise it"
+    - method: autonomous
+      models:
+        - GPT-6
+      framework: OpenAI ChatGPT
+      tool_setup: "Autonomous formalisation of the original written argument. ChatGPT turned the computer assisted computations into roughly 15 pages of algebra, then formalised it autonomously into Lean."
+      cost:
+        wall_time: "~1 week"
+        spend_usd: "ChatGPT Pro 100 ($100/month), 1week usage limit"
+        hardware: "n/a"
+      prompting_notes: "asked it to formalise the following written argument into Lean and check it rests upon no external hypotheses/axioms"
+     
 
+  
 fidelity:
-  divergences: "TEMPLATE: all known divergences from the cited source, or none known"
+  divergences: The original manuscript assumes 0 < |f(z)| < 1 throughout
+    the open unit disk. The Lean formalization generalizes this
+    to 0 < |f(z)| ≤ 1, handling the constant case separately.
+    The original computer-assisted interval computations were
+    replaced with analytic estimates developed in the subsequent
+    addenda and verified entirely within Lean. The coefficient
+    bound, characterization of equality cases, and sharpness
+    are preserved. No additional mathematical assumptions
+    are introduced.
 
 review:
-  status: "TEMPLATE: honest review status, for example self-assessed"
+  status: "agent-reviewed"
   reviewers:
-    - "TEMPLATE: reviewer name, or none"
-  notes: "TEMPLATE: describe statement audits and mathematical review performed"
+    - OpenAI Codex
+  notes: At commit ab040fb684b8f72daa07eb9f5ab31ad0214540e1, the GitHub Actions Lean
+    4.35.0-rc2 build and Comparator jobs passed for the three named statements. The
+    default Lean kernel, con-ron and nanoda accepted the exported solution. The
+    Comparator configuration permits only propext, Classical.choice and Quot.sound.
+    An earlier local Lean 4.33.0-rc1 audit reported those same three dependencies
+    for each theorem. These checks cover the formal statements and proofs. The
+    mathematical interpretation and attribution have received agent review. No
+    independent human peer review or Palomar registration is claimed.
+    Comparator log https://github.com/ianchan16384-ship-it/PalomarLeanKrzyz/actions/runs/48987990641/job/150675809253.
 
 alignment:
-  namespace: "TEMPLATE: project namespace"
+  namespace: Krzyz
   statements:
-    - source: "TEMPLATE: source theorem or section"
-      lean: "TEMPLATE: fully qualified Lean declaration"
-      module: "TEMPLATE: Lean module containing the declaration"
-      status: "TEMPLATE: proved, partial, adapted, or other honest description"
-      note: "TEMPLATE: explain the correspondence and any qualifications"
+    - source: "Martín et al., page 1, equation (1) and the conjecture following (2)."
+      lean: Krzyz.coefficient_bound
+      module: Solution
+      status: proved
 
-acknowledgements: "TEMPLATE: libraries, tools, and people to credit"
+acknowledgements: Lean/mathlib used. Sources are minimally attributed here and generated by AI, but credit will be attributed faithfully in a later paper.
