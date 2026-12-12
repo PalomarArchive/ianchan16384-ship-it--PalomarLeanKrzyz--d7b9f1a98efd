@@ -41,3 +41,5 @@ lake build
 
 The proof development contains no sorry placeholders and
 uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+[Palomar submission portal](https://submit.palomar-registry.org/)
