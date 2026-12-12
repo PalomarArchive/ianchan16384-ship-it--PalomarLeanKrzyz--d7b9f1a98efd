@@ -2,7 +2,20 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": ["PalomarTemplate.main_result"],
-  "definition_names": [],
+  "definition_names": [],{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Krzyz.coefficient_bound",
+    "Krzyz.equality_iff",
+    "Krzyz.sharp_for_each_order"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true
 }
