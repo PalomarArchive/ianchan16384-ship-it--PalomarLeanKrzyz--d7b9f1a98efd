@@ -1,4 +1,4 @@
 module
 
-public import PalomarTemplate.Basic
+public import Krzyz.Conclusion
 
